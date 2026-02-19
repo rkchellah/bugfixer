@@ -7,6 +7,7 @@ definition:
   components:
     - name: "bugfixer"
       type: AgentComponent
+      tool_name: "bugfixer"
       prompt_id: "bugfixer_prompt"
       inputs:
         - from: "context:goal"
