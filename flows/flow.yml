@@ -1,4 +1,5 @@
 name: "BugFixer"
+tool_name: "bugfixer"
 description: "Automatically diagnoses and fixes bugs reported in GitLab issues. Reads the issue, explores the codebase, commits a fix, writes a regression test, opens a merge request, and posts a summary back on the issue."
 public: true
 definition:
@@ -9,10 +10,8 @@ definition:
       type: AgentComponent
       prompt_id: "bugfixer_prompt"
       inputs:
-        - from: "context:goal"
-          as: "goal"
-        - from: "context:project_id"
-          as: "project_id"
+        - "context:goal"
+        - "context:project_id"
       toolset:
         - "get_issue"
         - "list_repository_tree"
