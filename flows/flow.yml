@@ -4,7 +4,6 @@ public: true
 definition:
   version: v1
   environment: ambient
-
   components:
     - name: "bugfixer"
       type: AgentComponent
@@ -12,7 +11,7 @@ definition:
       inputs:
         - "context:goal"
         - "context:project_id"
-     toolset:
+      toolset:
         - tool_name: "get_issue"
         - tool_name: "list_repository_tree"
         - tool_name: "find_files"
@@ -26,7 +25,6 @@ definition:
         - on_agent_final_answer
         - on_tool_execution_success
         - on_tool_execution_failed
-
   prompts:
     - prompt_id: "bugfixer_prompt"
       name: "BugFixer Prompt"
@@ -79,10 +77,8 @@ definition:
       unit_primitives: []
       params:
         timeout: 180
-
   routers:
     - from: "bugfixer"
       to: "end"
-
   flow:
     entry_point: "bugfixer"
