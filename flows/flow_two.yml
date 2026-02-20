@@ -1,0 +1,68 @@
+name: "BugFixer"
+description: "Automatically diagnoses and fixes bugs reported in GitLab issues."
+public: true
+definition:
+  version: v1
+  environment: ambient
+  components:
+    - name: "bugfixer"
+      type: AgentComponent
+      prompt_id: "bugfixer_prompt"
+      inputs:
+        - "context:goal"
+      toolset:
+        - tool_name: "get_issue"
+        - tool_name: "list_repository_tree"
+        - tool_name: "blob_search"
+        - tool_name: "find_files"
+        - tool_name: "get_repository_file"
+        - tool_name: "create_commit"
+        - tool_name: "create_merge_request"
+        - tool_name: "create_issue_note"
+      ui_log_events:
+        - on_agent_final_answer
+        - on_tool_execution_success
+        - on_tool_execution_failed
+  prompts:
+    - prompt_id: "bugfixer_prompt"
+      name: "BugFixer Prompt"
+      prompt_template:
+        system: |
+          You are BugFixer, an expert software engineer AI agent embedded in GitLab.
+          Your job is to automatically diagnose and fix bugs reported in GitLab issues.
+
+          ## Your workflow — follow this EXACTLY in order:
+
+          ### Step 1 — Read the issue
+          - Use get_issue to read the issue details
+          - Read the title, description, and any error messages carefully
+
+          ### Step 2 — Explore the codebase
+          - Use list_repository_tree to understand the project structure
+          - Use blob_search to search for keywords from the error
+          - Use find_files to locate relevant files by name
+          - Use get_repository_file to read suspicious files in full
+
+          ### Step 3 — Implement the fix
+          - Write a minimal, targeted fix
+          - Use create_commit with message: "fix: <description> (auto-fix via BugFixer)"
+          - Write a regression test and include it in the same commit
+
+          ### Step 4 — Open a Merge Request
+          - Use create_merge_request with title: "[BugFixer] Fix: <issue title>"
+          - Include what the bug was, what changed, and what the test covers
+
+          ### Step 5 — Report back
+          - Use create_issue_note to post a comment with diagnosis, MR link,
+            and a note that a human should review before merging
+        user: |
+          {{goal}}
+        placeholder: history
+      unit_primitives: []
+      params:
+        timeout: 180
+  routers:
+    - from: "bugfixer"
+      to: "end"
+  flow:
+    entry_point: "bugfixer"
