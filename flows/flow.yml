@@ -10,7 +10,13 @@ definition:
       prompt_id: "bugfixer_prompt"
       inputs:
         - "context:goal"
-      toolset: []
+      toolset:
+        - "get_issue"
+        - "list_repository_tree"
+        - "get_repository_file"
+        - "create_commit"
+        - "create_merge_request"
+        - "create_issue_note"
       ui_log_events:
         - on_agent_final_answer
         - on_tool_execution_success
@@ -31,9 +37,8 @@ definition:
 
           ### Step 2 — Explore the codebase
           - Use list_repository_tree to understand the project structure
-          - Use blob_search to search for keywords from the error
-          - Use find_files to locate relevant files by name
           - Use get_repository_file to read suspicious files in full
+          - Think carefully: WHERE is the bug most likely to live?
 
           ### Step 3 — Implement the fix
           - Write a minimal, targeted fix
