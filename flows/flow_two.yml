@@ -13,9 +13,10 @@ definition:
       toolset:
         - tool_name: "get_issue"
         - tool_name: "list_repository_tree"
-        - tool_name: "blob_search"
         - tool_name: "find_files"
+        - tool_name: "blob_search"
         - tool_name: "get_repository_file"
+        - tool_name: "create_file"
         - tool_name: "create_commit"
         - tool_name: "create_merge_request"
         - tool_name: "create_issue_note"
