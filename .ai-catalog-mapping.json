@@ -15,10 +15,29 @@
         }
       },
       "latest_sync": {
-        "git_tag": "v1",
+        "git_tag": "v2",
+        "catalog_version": "1.0.1",
+        "synced_at": "2026-02-20T20:01:14.014Z",
+        "definition_hash": "04ab6d379362f9cf"
+      }
+    },
+    "flows/flow_two.yml": {
+      "catalog_id": "gid://gitlab/Ai::Catalog::Item/1003612",
+      "name": "BugFixer",
+      "created_at": "2026-02-20T20:01:15.691Z",
+      "item_consumers": {
+        "group": {
+          "id": "gid://gitlab/Ai::Catalog::ItemConsumer/4340731"
+        },
+        "project": {
+          "id": "gid://gitlab/Ai::Catalog::ItemConsumer/4340732"
+        }
+      },
+      "latest_sync": {
+        "git_tag": "v2",
         "catalog_version": "1.0.0",
-        "synced_at": "2026-02-20T12:33:38.656Z",
-        "definition_hash": "e2cacab262a11481"
+        "synced_at": "2026-02-20T20:01:15.691Z",
+        "definition_hash": "973265a776f0ab55"
       }
     }
   }
