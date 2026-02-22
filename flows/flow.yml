@@ -9,7 +9,8 @@ definition:
       type: AgentComponent
       prompt_id: "bugfixer_prompt"
       inputs:
-        - "context:goal"
+        - from: "context:goal"
+          as: "goal"
       toolset:
         - "get_issue"
         - "list_repository_tree"
