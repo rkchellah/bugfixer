@@ -11,7 +11,6 @@ definition:
       inputs:
         - "context:goal"
         - "context:project_id"
-        - "context:issue_iid"
       toolset:
         - "get_issue"
         - "list_repository_tree"
