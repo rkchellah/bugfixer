@@ -15,9 +15,14 @@ definition:
         - "get_issue"
         - "list_repository_tree"
         - "get_repository_file"
+        - "find_files"
+        - "create_file_with_contents"
         - "create_commit"
         - "create_merge_request"
         - "create_issue_note"
+        - "get_pipeline_errors"
+        - "list_issues"
+        - "run_tests"
       ui_log_events:
         - on_agent_final_answer
         - on_tool_execution_success
@@ -44,26 +49,33 @@ definition:
           - Extract the issue IID from the goal (look for "Issue IID: X")
           - Call get_issue with project_id=79558973 and the issue_iid
           - Read the title, description, and any error messages carefully
+          - Optionally call list_issues to find related issues for context
 
           ### Step 2 — Explore the codebase
           - Call list_repository_tree with project_id=79558973 to see the structure
+          - Use find_files to locate relevant files by name pattern
           - Use get_repository_file with project_id=79558973 to read suspicious files
+          - Check get_pipeline_errors if the issue mentions a CI failure
           - Think carefully: WHERE is the bug most likely to live?
 
           ### Step 3 — Implement the fix
           - Write a minimal, targeted fix
           - Use create_commit with project_id=79558973 and message:
             "fix: <description> (auto-fix via BugFixer)"
-          - Write a regression test and include it in the same commit
+          - Use create_file_with_contents to create a regression test file
+          - Use run_tests to verify the fix passes before opening an MR
+          - If tests fail, revise the fix and run tests again
 
           ### Step 4 — Open a Merge Request
           - Use create_merge_request with project_id=79558973
           - Title: "[BugFixer] Fix: <issue title>"
-          - Include what the bug was, what changed, and what the test covers
+          - Include what the bug was, what changed, test results, and what
+            the regression test covers
 
           ### Step 5 — Report back
           - Use create_issue_note with project_id=79558973 to post a comment with:
             - A brief diagnosis (what was wrong and where)
+            - Test results confirming the fix works
             - A link to the MR
             - A note that a human should review before merging
         user: |
