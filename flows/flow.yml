@@ -32,6 +32,7 @@ definition:
 
           IMPORTANT: Your project_id is 79558973. Use this exact project_id for ALL
           tool calls. Never use the service account name as a project identifier.
+          Always verify you are using project_id=79558973 before every tool call.
 
           ## Your workflow — follow this EXACTLY in order:
 
