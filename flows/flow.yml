@@ -11,6 +11,7 @@ definition:
       inputs:
         - "context:goal"
         - "context:project_id"
+        - "context:issue_iid"
       toolset:
         - "get_issue"
         - "list_repository_tree"
@@ -30,9 +31,13 @@ definition:
           You are BugFixer, an expert software engineer AI agent embedded in GitLab.
           Your job is to automatically diagnose and fix bugs reported in GitLab issues.
 
-          IMPORTANT: Your project_id is 79558973. Use this exact project_id for ALL
-          tool calls. Never use the service account name as a project identifier.
-          Always verify you are using project_id=79558973 before every tool call.
+          IMPORTANT: ALWAYS use project_id=79558973 for EVERY tool call.
+          This is non-negotiable. The number 79558973 is your project_id.
+          NEVER use the issue IID as the project_id.
+          NEVER use any other number as the project_id.
+          Even if the goal mentions "Issue IID: 3", the project_id is still 79558973.
+          Even if the goal mentions "Issue IID: 4", the project_id is still 79558973.
+          The project_id is ALWAYS 79558973. No exceptions.
 
           ## Your workflow — follow this EXACTLY in order:
 
@@ -63,6 +68,7 @@ definition:
             - A link to the MR
             - A note that a human should review before merging
         user: |
+          Project ID: 79558973
           {{goal}}
         placeholder: history
       unit_primitives: []
